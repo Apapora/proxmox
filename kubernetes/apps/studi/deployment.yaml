@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: studi
+  namespace: studi
+spec:
+  # SQLite has one writer: never two pods, not even during an update.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: studi
+  template:
+    metadata:
+      labels:
+        app: studi
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      volumes:
+        - name: studi-data
+          persistentVolumeClaim:
+            claimName: studi-data
+      containers:
+        - name: studi
+          # Updating Studi: put the short commit id of a newer image here.
+          image: ghcr.io/apapora/studi:REPLACE_WITH_SHORT_SHA
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - name: studi-data
+              mountPath: /data
+          env:
+            - name: STUDI_PASSWORD_HASH
+              valueFrom:
+                secretKeyRef:
+                  name: studi-secrets
+                  key: password-hash
+            # Only for the one-time data move from the development address (see README.md). The
+            # address lives in the secret, out of this public repository; without the key, unset.
+            - name: STUDI_ALLOWED_ORIGINS
+              valueFrom:
+                secretKeyRef:
+                  name: studi-secrets
+                  key: allowed-origins
+                  optional: true
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              # Media uploads of up to 100 MB are held in memory.
+              memory: 1Gi

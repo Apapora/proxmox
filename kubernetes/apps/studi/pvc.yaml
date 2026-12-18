@@ -1,0 +1,13 @@
+# The default storage class (node-local), never NFS: SQLite over NFS can corrupt its database.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: studi-data
+  namespace: studi
+spec:
+  resources:
+    requests:
+      storage: 5Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
