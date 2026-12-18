@@ -30,7 +30,7 @@ spec:
       containers:
         - name: studi
           # Updating Studi: put the short commit id of a newer image here.
-          image: ghcr.io/apapora/studi:REPLACE_WITH_SHORT_SHA
+          image: ghcr.io/apapora/studi:2bbcdc2
           securityContext:
             allowPrivilegeEscalation: false
           volumeMounts:
