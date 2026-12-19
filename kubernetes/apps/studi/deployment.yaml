@@ -30,7 +30,7 @@ spec:
       containers:
         - name: studi
           # Updating Studi: put the short commit id of a newer image here.
-          image: ghcr.io/apapora/studi:2bbcdc2
+          image: ghcr.io/apapora/studi:8a123ac
           securityContext:
             allowPrivilegeEscalation: false
           volumeMounts:
@@ -42,14 +42,6 @@ spec:
                 secretKeyRef:
                   name: studi-secrets
                   key: password-hash
-            # Only for the one-time data move from the development address (see README.md). The
-            # address lives in the secret, out of this public repository; without the key, unset.
-            - name: STUDI_ALLOWED_ORIGINS
-              valueFrom:
-                secretKeyRef:
-                  name: studi-secrets
-                  key: allowed-origins
-                  optional: true
           ports:
             - containerPort: 3000
           readinessProbe:
