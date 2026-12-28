@@ -4,6 +4,19 @@
 # App settings (logins, API keys, indexers) live in ./config, not here.
 
 services:
+  flaresolverr:
+    image: {{ flaresolverr_image }}
+    container_name: flaresolverr
+    restart: unless-stopped
+    ports:
+      - "{{ flaresolverr_port }}:8191"
+    environment:
+      TZ: "{{ arr_timezone }}"
+    volumes:
+      - {{ arr_stack_dir }}/config/flaresolverr:/config
+    tmpfs:
+      - /tmp:size=256M,mode=1777
+
   prowlarr:
     image: {{ prowlarr_image }}
     container_name: prowlarr

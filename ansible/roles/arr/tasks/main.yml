@@ -26,6 +26,7 @@
     - sonarr
     - radarr
     - bazarr
+    - flaresolverr
 
 # The library roots stay plex:plex 0775 (plex role). What's inside must be
 # writable by the apps, so they can rename, upgrade and add subtitles.
