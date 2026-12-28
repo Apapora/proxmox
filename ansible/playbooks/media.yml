@@ -1,8 +1,9 @@
 ---
-- name: install + configure media LXC (Plex + Docker + torrents)
+- name: install + configure media LXC (Plex + Docker + torrents + arr apps)
   hosts: media
   roles:
     - common
     - plex
     - docker
     - torrents
+    - arr

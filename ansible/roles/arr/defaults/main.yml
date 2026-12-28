@@ -1,0 +1,24 @@
+---
+# Prowlarr, Sonarr, Radarr and Bazarr. Separate compose project from the
+# torrents role so changes here never recreate gluetun or qBittorrent.
+arr_stack_dir: "/opt/arr"
+
+# One mount for library + downloads. Must stay a single mount: hardlinks and
+# instant moves only work when both sit on the same filesystem and mount.
+arr_media_root: "/srv/media"
+
+arr_timezone: "Asia/Taipei"
+
+# Same user as qBittorrent, so finished downloads can be hardlinked.
+arr_puid: 1000
+# Group that owns the Plex library dirs. The role looks up its GID at run time.
+arr_media_group: "plex"
+
+prowlarr_image: "lscr.io/linuxserver/prowlarr:latest"
+prowlarr_port: 9696
+sonarr_image: "lscr.io/linuxserver/sonarr:latest"
+sonarr_port: 8989
+radarr_image: "lscr.io/linuxserver/radarr:latest"
+radarr_port: 7878
+bazarr_image: "lscr.io/linuxserver/bazarr:latest"
+bazarr_port: 6767

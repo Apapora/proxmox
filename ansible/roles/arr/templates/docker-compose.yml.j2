@@ -1,0 +1,67 @@
+# Managed by Ansible. Edits will be overwritten.
+# These apps only search, rename and file. Torrent traffic stays in
+# qBittorrent, which has its own VPN-only network in /opt/torrents.
+# App settings (logins, API keys, indexers) live in ./config, not here.
+
+services:
+  prowlarr:
+    image: {{ prowlarr_image }}
+    container_name: prowlarr
+    restart: unless-stopped
+    ports:
+      - "{{ prowlarr_port }}:9696"
+    environment:
+      PUID: "{{ arr_puid }}"
+      PGID: "{{ arr_media_gid }}"
+      UMASK: "002"
+      TZ: "{{ arr_timezone }}"
+    volumes:
+      - {{ arr_stack_dir }}/config/prowlarr:/config
+
+  sonarr:
+    image: {{ sonarr_image }}
+    container_name: sonarr
+    restart: unless-stopped
+    ports:
+      - "{{ sonarr_port }}:8989"
+    environment:
+      PUID: "{{ arr_puid }}"
+      PGID: "{{ arr_media_gid }}"
+      UMASK: "002"
+      TZ: "{{ arr_timezone }}"
+    volumes:
+      - {{ arr_stack_dir }}/config/sonarr:/config
+      # Library is /data/tv, downloads are /data/downloads.
+      - {{ arr_media_root }}:/data
+
+  radarr:
+    image: {{ radarr_image }}
+    container_name: radarr
+    restart: unless-stopped
+    ports:
+      - "{{ radarr_port }}:7878"
+    environment:
+      PUID: "{{ arr_puid }}"
+      PGID: "{{ arr_media_gid }}"
+      UMASK: "002"
+      TZ: "{{ arr_timezone }}"
+    volumes:
+      - {{ arr_stack_dir }}/config/radarr:/config
+      # Library is /data/movies, downloads are /data/downloads.
+      - {{ arr_media_root }}:/data
+
+  bazarr:
+    image: {{ bazarr_image }}
+    container_name: bazarr
+    restart: unless-stopped
+    ports:
+      - "{{ bazarr_port }}:6767"
+    environment:
+      PUID: "{{ arr_puid }}"
+      PGID: "{{ arr_media_gid }}"
+      UMASK: "002"
+      TZ: "{{ arr_timezone }}"
+    volumes:
+      - {{ arr_stack_dir }}/config/bazarr:/config
+      # Same paths as Sonarr and Radarr, so no path mapping is needed.
+      - {{ arr_media_root }}:/data
